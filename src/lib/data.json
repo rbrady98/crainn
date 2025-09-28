@@ -1,0 +1,27 @@
+{
+  "name": "Rian",
+  "description": "A dude.",
+  "image": "https://media.licdn.com/dms/image/v2/D4E03AQETK5AGlqFyAg/profile-displayphoto-shrink_400_400/profile-displayphoto-shrink_400_400/0/1675021647976?e=1761782400&v=beta&t=ilPzwSsnTiJ9NBW89aue34XchWd8mwGyYB7Y-G5IU7o",
+  "links": [
+    {
+      "name": "Instagram",
+      "icon": "instagram",
+      "link": "https://instagram.com"
+    },
+    {
+      "name": "Facebook",
+      "icon": "facebook",
+      "link": "https://facebook.com"
+    },
+    {
+      "name": "Github",
+      "icon": "github",
+      "link": "https://github.com"
+    },
+    {
+      "name": "Website",
+      "icon": "website",
+      "link": "https://google.com"
+    }
+  ]
+}
