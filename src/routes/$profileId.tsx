@@ -8,16 +8,12 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card"
-import { Input } from "@/components/ui/input"
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "@/components/ui/select"
 import { profiles } from "@/db/schema"
 import { getDb } from "@/lib/db/client"
+import {
+  CreateLinkForm,
+  type CreateLinkValues,
+} from "@/lib/features/profile/components/create-link-form"
 import type { Link } from "@/lib/types"
 import { createFileRoute, notFound, useRouter } from "@tanstack/react-router"
 import { createServerFn } from "@tanstack/react-start"
@@ -28,7 +24,6 @@ import {
   GithubIcon,
   GlobeIcon,
   InstagramIcon,
-  Plus,
 } from "lucide-react"
 
 // wrap in use mutation for loading state handling
@@ -63,7 +58,11 @@ export const Route = createFileRoute("/$profileId")({
 
     return profile[0]
   },
-  notFoundComponent: () => <h1>Profile not found</h1>,
+  notFoundComponent: () => (
+    <div className="max-w-4xl mx-auto">
+      <h1 className="text-2xl">Profile not found</h1>
+    </div>
+  ),
 })
 
 function App() {
@@ -71,16 +70,14 @@ function App() {
 
   const profile = Route.useLoaderData()
 
-  const [editing, setEditing] = useState(true)
+  const [editing, setEditing] = useState(false)
 
-  const [social, setSocial] = useState<Link["icon"]>("instagram")
-  const [link, setLink] = useState("")
-  const [title, setTitle] = useState("")
+  const handleCreateLink = async (values: CreateLinkValues) => {
+    await new Promise((r) => setTimeout(r, 2000))
 
-  const handleCreate = async () => {
     await newLink({
       data: {
-        link: { name: title, icon: social, link },
+        link: { name: values.title, icon: values.social, link: values.link },
         profileId: String(profile.id),
       },
     })
@@ -125,39 +122,8 @@ function App() {
         ))}
         {editing ? (
           <Card>
-            <CardContent className="flex flex-col gap-3 items-center">
-              <Select
-                defaultValue={social}
-                onValueChange={(v) => setSocial(v as Link["icon"])}
-              >
-                <SelectTrigger className="w-4/5">
-                  <SelectValue placeholder="Social" />
-                </SelectTrigger>
-                <SelectContent>
-                  <SelectItem value="instagram">Instagram</SelectItem>
-                  <SelectItem value="facebook">Facebook</SelectItem>
-                  <SelectItem value="github">Github</SelectItem>
-                </SelectContent>
-              </Select>
-              <Input
-                className="w-4/5"
-                placeholder="Title"
-                defaultValue={title}
-                onChange={(e) => setTitle(e.target.value)}
-              />
-              <Input
-                className="w-4/5"
-                placeholder="Link"
-                defaultValue={link}
-                onChange={(e) => setLink(e.target.value)}
-              />
-              <Button
-                variant="outline"
-                className="w-4/5"
-                onClick={handleCreate}
-              >
-                <Plus />
-              </Button>
+            <CardContent>
+              <CreateLinkForm onSubmit={handleCreateLink} />
             </CardContent>
           </Card>
         ) : null}
